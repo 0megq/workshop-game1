@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://d2ih61qvygup0"]
+
+[ext_resource type="Texture2D" uid="uid://cpjaacso1olll" path="res://Assets/Tilemap/tilemap_packed.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://b10tsg0a24la1" path="res://player.gd" id="1_onrkg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
+
+[node name="Player" type="CharacterBody2D"]
+position = Vector2(136, 71)
+script = ExtResource("1_onrkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_onrkg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_4flbx")
+region_enabled = true
+region_rect = Rect2(80, 64, 16, 16)
