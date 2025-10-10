@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://cr18xmo16vyqn"]
+
+[ext_resource type="PackedScene" uid="uid://d2ih61qvygup0" path="res://player.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://dej7ael7fuat1" path="res://game.gd" id="1_e2o6t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_80nbo"]
+size = Vector2(260, 20)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_feb5d"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_e2o6t")
+
+[node name="Player" parent="." instance=ExtResource("1_80nbo")]
+position = Vector2(240, 85)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(244, 218)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_80nbo")
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(227, 370)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("WorldBoundaryShape2D_feb5d")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
