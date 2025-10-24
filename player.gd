@@ -4,14 +4,23 @@ const speed: float = 200
 const gravity: float = 1000
 const jump_speed: float = 300
 
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+
 func _physics_process(delta: float) -> void:
+	animate()
+	move(delta)
+
+func animate() -> void:
+	sprite.play("walk")
+
+func move(delta: float) -> void:
 	var h_input: float
 	h_input = Input.get_axis("ui_left", "ui_right")
 	
 	if h_input == 1:
-		$Sprite2D.flip_h = false
+		sprite.flip_h = false
 	elif h_input == -1:
-		$Sprite2D.flip_h = true
+		sprite.flip_h = true
 	
 	velocity.x = h_input * speed
 	
